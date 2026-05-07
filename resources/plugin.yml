@@ -3,7 +3,7 @@ main: space.commandf1.cracker.lpx.LPXCrackerPlugin
 authors:
   - Ytnoos
   - commandf1
-version: 3.7.12
+version: 3.8.0
 api-version: 1.13
 description: Blazingly stable anti exploit 1.8-1.21 but cracked
 softdepend:

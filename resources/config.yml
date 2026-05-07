@@ -4,32 +4,32 @@ license: "Cracked By commandf1"
 force-fallback: false
 
 messages:
-  main-color: "&5"
-  second-color: "&d"
+  main-color: "<dark_purple>"
+  second-color: "<light_purple>"
 
   prefix: "%main-color%LPX >>"
 
-  kick: "&cYou are sending suspicious packets."
-  kick-alert: "%prefix% %second-color%%player% &7was kicked"
+  kick: "<red>You are sending suspicious packets."
+  kick-alert: "%prefix% %second-color%%player% <gray>was kicked"
 
-  no-permission: "%prefix% &cInsufficient permissions &7(%permission%)"
-  invalid-arguments: "%prefix% &cInvalid arguments!"
-  injection-failure: "%prefix% &cInjection failure!"
-  update-found: "%prefix% &aAn update was found!"
-  null-address: "%prefix% &cYou are joining with an invalid address!"
+  no-permission: "%prefix% <red>Insufficient permissions <gray>(%permission%)"
+  invalid-arguments: "%prefix% <red>Invalid arguments!"
+  injection-failure: "%prefix% <red>Injection failure!"
+  update-found: "%prefix% <green>An update was found!"
+  null-address: "%prefix% <red>You are joining with an invalid address!"
   unknown-command: "Unknown command. Type \"/help\" for help."
 
   alerts:
     permission: "lpx.alerts"
-    format: "%prefix% %second-color%%player% &7failed %main-color%%check% %type% &7(%vl%/%max-vl%)"
+    format: "%prefix% %second-color%%player% <gray>failed %main-color%%check% %type% <gray>(%vl%/%max-vl%)"
     hover:
       - "%main-color%Description:"
       - "%second-color%%description%"
       - ""
       - "%main-color%Infos: %infos%"
       - ""
-    enabled: "%prefix% &aAlerts enabled"
-    disabled: "%prefix% &cAlerts disabled"
+    enabled: "%prefix% <green>Alerts enabled"
+    disabled: "%prefix% <red>Alerts disabled"
 
 options:
   # Enable this only if you have fake players who cause errors during the injection
@@ -101,8 +101,8 @@ options:
     alerts: true
     # Permission to receive printer's alerts
     permission: "lpx.alerts.printer"
-    join: "%prefix% %second-color%%player% &7joined printer mode (%mode%)"
-    leave: "%prefix% %second-color%%player% &7left printer mode"
+    join: "%prefix% %second-color%%player% <gray>joined printer mode (%mode%)"
+    leave: "%prefix% %second-color%%player% <gray>left printer mode"
 
   mechanics:
     # Sets a minimum time to reuse the nether portal. You can set it to -1 to disable.
@@ -167,6 +167,16 @@ packet-logger:
   # Example: 5000000ns = 5ms, -1 to disable
   heavy-packet-threshold: 5000000
 
+  # Packet types in heavy-listed-packets will use this dedicated heavy threshold (in nanoseconds)
+  # Example: 50000000ns = 50ms, -1 to disable
+  heavy-listed-packet-threshold: 50000000
+
+  # Packet types in this list will use heavy-listed-packet-threshold instead of relying only on the global one
+  heavy-listed-packets:
+    - CLIENT_TICK_END
+    - PLAYER_POSITION
+    - PLAYER_POSITION_AND_ROTATION
+
   # Packet types in this list will be ignored for heavy packet threshold logging
   # To find out correct names, https://github.com/retrooper/packetevents/blob/2.0/api/src/main/java/com/github/retrooper/packetevents/protocol/packettype/PacketType.java#L510
   heavy-ignored-packets:
@@ -220,7 +230,7 @@ checks:
       max-vl: 3
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       options:
         # If this is set to automatic, then the max value below will assume one of these values based on your server version
         # 1.8 = 8448
@@ -236,7 +246,7 @@ checks:
       max-vl: 5
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       buffer:
         max: 3
         multiply: 0.25
@@ -247,25 +257,39 @@ checks:
       max-vl: 5
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       buffer:
         max: 3
         multiply: 0.25
         decay: 1
+      options:
+        cancel-on-new-versions: true
+        new-version-max-vl: 8
     c:
       enabled: true
       punish: true
       max-vl: 5
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
     d:
       enabled: true
       punish: true
       max-vl: 2
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
+    e:
+      enabled: true
+      punish: false
+      max-vl: 2
+      min-vl: 1
+      punish-commands:
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
+      options:
+        max-hashed-slot-changes: 32
+        max-hashed-components-per-stack: 32
+        max-total-hashed-components: 64
   item:
     a:
       enabled: true
@@ -273,14 +297,14 @@ checks:
       max-vl: 1
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
     b:
       enabled: true
       punish: true
       max-vl: 1
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       options:
         max: 50
         max-modern: 100
@@ -290,7 +314,7 @@ checks:
       max-vl: 3
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       options:
         remove-ascii: true
     d:
@@ -299,7 +323,7 @@ checks:
       max-vl: 3
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       options:
         max-bytes: 255
         resolved-tolerance: 3
@@ -310,7 +334,7 @@ checks:
       max-vl: 3
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       options:
         clear: true
         occurrences:
@@ -324,7 +348,7 @@ checks:
       max-vl: 1
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       options:
         replace: true
     g:
@@ -333,7 +357,7 @@ checks:
       max-vl: 3
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       options:
         max-translate: 1
         max-keybind: 1
@@ -343,7 +367,7 @@ checks:
       max-vl: 2
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       options:
         countThreshold: 768
         max-depth: 64
@@ -353,10 +377,28 @@ checks:
       max-vl: 2
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       options:
         max-list: 12
         max-array: 12
+    k:
+      enabled: true
+      punish: false
+      max-vl: 2
+      min-vl: 1
+      punish-commands:
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
+      options:
+        max-container-items: 96
+        max-total-nested-items: 256
+        max-profile-properties: 16
+        max-profile-total-bytes: 8192
+        max-charged-projectiles: 16
+        max-tool-rules: 96
+        max-can-break-predicates: 192
+        max-can-break-properties: 256
+        max-book-pages: 100
+        max-book-page-bytes: 3072
   creative:
     a:
       enabled: true
@@ -364,14 +406,14 @@ checks:
       max-vl: 3
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
     b:
       enabled: true
       punish: true
       max-vl: 3
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       options:
         max: 127
         min: 0
@@ -381,7 +423,7 @@ checks:
       max-vl: 3
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       options:
         max: 3000
     d:
@@ -390,7 +432,7 @@ checks:
       max-vl: 3
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       options:
         max: 16384
     e:
@@ -399,7 +441,7 @@ checks:
       max-vl: 3
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       options:
         blacklist:
           - "run_command"
@@ -410,7 +452,7 @@ checks:
       max-vl: 3
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       options:
         max: 64
     g:
@@ -419,7 +461,7 @@ checks:
       max-vl: 3
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
   place:
     a:
       enabled: true
@@ -427,7 +469,7 @@ checks:
       max-vl: 10
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       buffer:
         max: 5
         multiply: 0.5
@@ -440,7 +482,7 @@ checks:
       max-vl: 3
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       options:
         max: 70
     c:
@@ -449,7 +491,7 @@ checks:
       max-vl: 5
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       buffer:
         max: 5
         multiply: 0.5
@@ -463,7 +505,7 @@ checks:
       max-vl: 3
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending too many packets. :<'
+        - 'lpx kick %player% <red>You are sending too many packets. :<'
       options:
         max: 1100
     b:
@@ -472,9 +514,10 @@ checks:
       max-vl: 6
       min-vl: 3
       punish-commands:
-        - 'lpx kick %player% &cYou are sending too many packets. >:'
+        - 'lpx kick %player% <red>You are sending too many packets. >:'
       options:
         # Each packet type can have: max, interval (ms), periods, warnings, action (flag/drop)
+        # Optional per-limit keys: min-bytes, max-bytes, allow-duplicates
         # "drop" cancels the packet when the limit is exceeded, "flag" only alerts
         # You can define multiple limits for the same packet type using a list
         limits:
@@ -485,7 +528,7 @@ checks:
             warnings: 2
             action: flag
           USE_ITEM:
-            max: 60
+            max: 80
             interval: 1000
             periods: 5
             warnings: 2
@@ -497,16 +540,31 @@ checks:
             warnings: 3
             action: flag
           CLICK_WINDOW:
+            - max: 36
+              interval: 200
+              periods: 10
+              warnings: 4
+              action: drop
+              max-bytes: 2048
+            - max: 10
+              interval: 80
+              periods: 6
+              warnings: 4
+              action: flag
+              max-bytes: 2048
+              allow-duplicates: true
             - max: 20
               interval: 200
               periods: 10
               warnings: 4
               action: drop
+              min-bytes: 2049
             - max: 5
               interval: 80
               periods: 6
               warnings: 3
               action: flag
+              min-bytes: 2049
           CREATIVE_INVENTORY_ACTION:
             - max: 20
               interval: 200
@@ -573,20 +631,24 @@ checks:
       max-vl: 3
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending too many packets. :o'
+        - 'lpx kick %player% <red>You are sending too many packets. :o'
       options:
         max: 20
         reset-interval: 100
         max-periods: 6
         max-warnings: 3
         big-threshold: 6000
+        harmless-threshold: 512
+        harmless-multiplier: 0.05
+        sustained-max: 32
+        sustained-interval: 1000
     d:
       enabled: true
       punish: true
       max-vl: 4
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending too many packets. o:'
+        - 'lpx kick %player% <red>You are sending too many packets. o:'
       options:
         max: 13
         big-threshold: 4000
@@ -597,7 +659,7 @@ checks:
       max-vl: 2
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending too many packets. :$'
+        - 'lpx kick %player% <red>You are sending too many packets. :$'
       options:
         max: 8
     g:
@@ -606,12 +668,14 @@ checks:
       max-vl: 2
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending too many packets. :&'
+        - 'lpx kick %player% <red>You are sending too many packets. :&'
       options:
         max: 70
         interval: 250
         periods: 5
         warnings: 2
+        low-slots-threshold: 3
+        low-slots-multiplier: 0.7
         cancel: true
   position:
     a:
@@ -620,7 +684,7 @@ checks:
       max-vl: 1
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
     b:
       enabled: true
       punish: true
@@ -631,7 +695,7 @@ checks:
         multiply: 0.5
         decay: 0.05
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       options:
         delay: 2000
         hard: false
@@ -642,7 +706,7 @@ checks:
       max-vl: 1
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       options:
         max: 300000
     d:
@@ -651,7 +715,7 @@ checks:
       max-vl: 1
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       options:
         max: 1000000
   payload:
@@ -661,14 +725,14 @@ checks:
       max-vl: 3
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
     b:
       enabled: true
       punish: true
       max-vl: 2
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       options:
         delay: 1000
         max: 15
@@ -678,28 +742,28 @@ checks:
       max-vl: 3
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
     d:
       enabled: true
       punish: true
       max-vl: 5
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
     e:
       enabled: true
       punish: true
       max-vl: 1
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
     f:
       enabled: true
       punish: true
       max-vl: 3
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
   book:
     a:
       enabled: true
@@ -707,7 +771,7 @@ checks:
       max-vl: 3
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       options:
         max: 15
   tab:
@@ -717,7 +781,7 @@ checks:
       max-vl: 10
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       options:
         starts:
           - "/to "
@@ -735,7 +799,7 @@ checks:
       max-vl: 1
       min-vl: -1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       options:
         max-length: 256
         characters:
@@ -753,7 +817,7 @@ checks:
       max-vl: 3
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
       options:
         commands: #CREDITS TO: https://github.com/2lstudios-mc/ExploitFixer
           # WorldEdit exploit
@@ -789,11 +853,11 @@ checks:
       max-vl: 1
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
     b:
       enabled: true
       punish: true
       max-vl: 1
       min-vl: 1
       punish-commands:
-        - 'lpx kick %player% &cYou are sending suspicious packets.'
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
