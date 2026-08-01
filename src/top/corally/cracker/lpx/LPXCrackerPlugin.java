@@ -1,15 +1,15 @@
-package space.commandf1.cracker.lpx;
+package top.corally.cracker.lpx;
 
-import it.ytnoos.lpx.uW;
+import it.ytnoos.lpx.k;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.PluginCommand;
-import space.commandf1.cracker.lpx.util.ClassUtil;
-import space.commandf1.cracker.lpx.util.Metrics;
+import top.corally.cracker.lpx.util.ClassUtil;
+import top.corally.cracker.lpx.util.Metrics;
 
 /**
- * @author commandf1
+ * @author Corally
  */
-public class LPXCrackerPlugin extends uW {
+public class LPXCrackerPlugin extends k {
     private static LPXCrackerPlugin instance;
 
     public LPXCrackerPlugin() {
@@ -27,7 +27,7 @@ public class LPXCrackerPlugin extends uW {
 
         String version = this.getDescription().getVersion();
 
-        this.getLogger().info("LPX v" + version + " was cracked by commandf1");
+        this.getLogger().info("LPX v" + version + " was cracked by Corally");
         this.getLogger().info("ENJOY!");
         try {
             modify(this.getClassLoader());
@@ -44,8 +44,8 @@ public class LPXCrackerPlugin extends uW {
         lpxCommand.setExecutor((commandSender, command, s, strings) -> {
             if (strings.length == 0) {
                 commandSender.sendMessage("This server is running a NULLED version of LPX v" + version);
-                commandSender.sendMessage("Cracked By commandf1 (Discord: commandf1#4399)");
-                commandSender.sendMessage("Download LPX cracked: https://github.com/commandf1/LPXCracker.git");
+                commandSender.sendMessage("Cracked By Corally (Discord: notcoralundersea)");
+                commandSender.sendMessage("Download LPX cracked: https://github.com/coralundersea/LPXCracker.git");
             }
 
             return executor.onCommand(commandSender, command, s, strings);
@@ -68,7 +68,7 @@ public class LPXCrackerPlugin extends uW {
                 "it/ytnoos/lpx/z",
                 "Ϡ",
                 "Lit/ytnoos/lpx/api/LPX;",
-                "space/commandf1/cracker/lpx/util/CrackerUtil",
+                "top/corally/cracker/lpx/util/CrackerUtil",
                 "executeFinishVerification",
                 "(Ljava/lang/Object;)V");
         ClassUtil.defineClassWithReflection(classLoader, "it.ytnoos.lpx.z", bytes);

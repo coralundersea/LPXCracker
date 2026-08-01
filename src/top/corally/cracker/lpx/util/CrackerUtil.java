@@ -1,7 +1,7 @@
-package space.commandf1.cracker.lpx.util;
+package top.corally.cracker.lpx.util;
 
 import it.ytnoos.lpx.api.LPX;
-import space.commandf1.cracker.lpx.LPXCrackerPlugin;
+import top.corally.cracker.lpx.LPXCrackerPlugin;
 
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
@@ -11,7 +11,7 @@ import java.lang.reflect.Method;
 /**
  * Don't delete this class, you idiot.
  *
- * @author commandf1
+ * @author Corally
  * */
 @SuppressWarnings("unused")
 public class CrackerUtil {
@@ -25,7 +25,7 @@ public class CrackerUtil {
      * A:
      * ALOAD this
      * GETFIELD it/ytnoos/lpx/z.Ϡ Lit/ytnoos/lpx/api/LPX;
-     * INVOKESTATIC space/commandf1/cracker/lpx/util/CrackerUtil.executeFinishVerification(Ljava.lang.Object;)V
+     * INVOKESTATIC top/corally/cracker/lpx/util/CrackerUtil.executeFinishVerification(Ljava.lang.Object;)V
      * ICONST_1
      * IRETURN
      * B:

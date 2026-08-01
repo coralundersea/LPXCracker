@@ -5,6 +5,10 @@ out/
 LPXCracker.iml
 .idea
 
+### Gradle ###
+.gradle/
+build/
+
 ### Eclipse ###
 .apt_generated
 .classpath

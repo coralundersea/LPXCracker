@@ -12,7 +12,7 @@
  *
  * Violations will result in a ban of your plugin and account from bStats.
  */
-package space.commandf1.cracker.lpx.util;
+package top.corally.cracker.lpx.util;
 
 import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;

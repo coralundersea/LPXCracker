@@ -1,9 +1,9 @@
 name: LPX
-main: space.commandf1.cracker.lpx.LPXCrackerPlugin
+main: top.corally.cracker.lpx.LPXCrackerPlugin
 authors:
   - Ytnoos
-  - commandf1
-version: 3.8.0
+  - Corally
+version: 3.8.4
 api-version: 1.13
 description: Blazingly stable anti exploit 1.8-1.21 but cracked
 softdepend:

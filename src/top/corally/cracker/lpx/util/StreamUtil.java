@@ -1,11 +1,11 @@
-package space.commandf1.cracker.lpx.util;
+package top.corally.cracker.lpx.util;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
 /**
- * @author commandf1
+ * @author Corally
  */
 public class StreamUtil {
     public static byte[] readAllBytesManual(InputStream in) throws IOException {

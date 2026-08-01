@@ -1,0 +1,51 @@
+plugins {
+    id 'java'
+}
+
+group = 'top.corally.cracker'
+version = '3.8.4'
+
+base {
+    archivesName = 'LPX-Cracked'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+sourceSets {
+    main {
+        java.srcDirs = ['src']
+        resources.srcDirs = ['resources']
+    }
+}
+
+configurations {
+    embedded
+}
+
+dependencies {
+    compileOnly files('libs/PaperSpigot-1.8.8.jar')
+    compileOnly files('libs/LPX.jar', 'libs/asm-9.7.1.jar')
+
+    embedded files('libs/LPX.jar', 'libs/asm-9.7.1.jar')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+tasks.named('jar', Jar) {
+    archiveFileName = 'LPX-Cracked.jar'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    from({ configurations.embedded.collect { zipTree(it) } }) {
+        exclude 'META-INF/MANIFEST.MF'
+        exclude 'META-INF/*.SF', 'META-INF/*.RSA', 'META-INF/*.DSA'
+    }
+
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}

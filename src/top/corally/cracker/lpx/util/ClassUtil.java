@@ -1,4 +1,4 @@
-package space.commandf1.cracker.lpx.util;
+package top.corally.cracker.lpx.util;
 
 import org.objectweb.asm.*;
 
@@ -13,7 +13,7 @@ import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 
 /**
- * @author commandf1
+ * @author Corally
  */
 public class ClassUtil {
     private static final Object CLASS_LOADING_LOCK = new Object();
