@@ -1,7 +1,11 @@
 # I know what you are thinking about...
 license: "Cracked By Corally"
 
+# Use this if you live in China
 force-fallback: false
+
+# DON'T TOUCH THIS VALUE, LPX uses it to update the config automatically
+config-version: 2
 
 messages:
   main-color: "<dark_purple>"
@@ -59,13 +63,12 @@ options:
     - "lore"
     - "enchantments"
 
-  # Maximum depth an ItemStack can have per packet
-  max-item-depth: 4
+  # Maximum decoded size of a single dialog payload
+  dialog-payload-max-bytes: 32768
+  # Maximum total decoded dialog payload bytes per player per second
+  dialog-payload-bytes-per-second: 262144
 
-  # Maximum number of items a packet can contain
-  max-items-per-packet: 1458
-
-  # If this option is set to true, players won't be able to see the output of /lpx
+  # If this option is set to true, /lpx acts like a command that doesn't exist for players without any LPX permission, as if LPX wasn't installed
   hidden-command: false
 
   # If activated, players with "lpx.bypass" permission will ignore checks
@@ -239,6 +242,22 @@ checks:
         automatic: true
         # You can put this value to lower numbers (4096, 8192, 12228) to have much stricter protections
         max: 98304
+    b:
+      enabled: true
+      punish: true
+      max-vl: 1
+      min-vl: 1
+      punish-commands:
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
+      options:
+        # Maximum depth an ItemStack can have per packet
+        max-item-depth: 4
+        # Maximum number of items a packet can contain
+        max-items-per-packet: 1458
+        # Maximum number of NBT elements a packet can contain
+        max-nbt-elements-per-packet: 2500
+        # Maximum depth an NBT can have
+        max-nbt-depth: 64
   window:
     a:
       enabled: true
@@ -287,9 +306,8 @@ checks:
       punish-commands:
         - 'lpx kick %player% <red>You are sending suspicious packets.'
       options:
-        max-hashed-slot-changes: 32
-        max-hashed-components-per-stack: 32
-        max-total-hashed-components: 64
+        max-hashed-slot-changes: 90
+        max-hashed-components-per-stack: 128
   item:
     a:
       enabled: true
@@ -361,16 +379,6 @@ checks:
       options:
         max-translate: 1
         max-keybind: 1
-    i:
-      enabled: true
-      punish: true
-      max-vl: 2
-      min-vl: 1
-      punish-commands:
-        - 'lpx kick %player% <red>You are sending suspicious packets.'
-      options:
-        countThreshold: 768
-        max-depth: 64
     j:
       enabled: true
       punish: true
@@ -462,6 +470,20 @@ checks:
       min-vl: 1
       punish-commands:
         - 'lpx kick %player% <red>You are sending suspicious packets.'
+    h:
+      enabled: true
+      punish: true
+      max-vl: 3
+      min-vl: 1
+      punish-commands:
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
+    i:
+      enabled: true
+      punish: true
+      max-vl: 3
+      min-vl: 1
+      punish-commands:
+        - 'lpx kick %player% <red>You are sending suspicious packets.'
   place:
     a:
       enabled: true
@@ -476,6 +498,7 @@ checks:
         decay: 1
       options:
         max: 100
+        teleport-grace: 100
     b:
       enabled: true
       punish: true
@@ -566,10 +589,23 @@ checks:
               action: flag
               min-bytes: 2049
           CREATIVE_INVENTORY_ACTION:
+            - max: 85
+              interval: 200
+              periods: 10
+              warnings: 4
+              action: flag
+              max-bytes: 256
             - max: 20
               interval: 200
               periods: 10
               warnings: 4
+              action: drop
+              min-bytes: 257
+          CUSTOM_CLICK_ACTION:
+            - max: 12
+              interval: 1000
+              periods: 5
+              warnings: 3
               action: drop
           PLAYER_POSITION:
             max: 40

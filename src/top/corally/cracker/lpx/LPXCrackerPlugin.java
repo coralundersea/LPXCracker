@@ -1,6 +1,6 @@
 package top.corally.cracker.lpx;
 
-import it.ytnoos.lpx.k;
+import it.ytnoos.lpx.qd;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.PluginCommand;
 import top.corally.cracker.lpx.util.ClassUtil;
@@ -9,7 +9,7 @@ import top.corally.cracker.lpx.util.Metrics;
 /**
  * @author Corally
  */
-public class LPXCrackerPlugin extends k {
+public class LPXCrackerPlugin extends qd {
     private static LPXCrackerPlugin instance;
 
     public LPXCrackerPlugin() {
@@ -30,7 +30,7 @@ public class LPXCrackerPlugin extends k {
         this.getLogger().info("LPX v" + version + " was cracked by Corally");
         this.getLogger().info("ENJOY!");
         try {
-            modify(this.getClassLoader());
+            modify();
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -52,11 +52,7 @@ public class LPXCrackerPlugin extends k {
         });
     }
 
-    private static void modify(ClassLoader classLoader) throws Exception {
-        if (ClassUtil.isClassLoaded("it.ytnoos.lpx.z", classLoader)) {
-            ClassUtil.unloadClass("it.ytnoos.lpx.z", classLoader);
-        }
-
+    private static void modify() {
         byte[] classBytes = ClassUtil.getClassBytes("it/ytnoos/lpx/z.class", LPXCrackerPlugin.class);
         if (classBytes == null) {
             throw new RuntimeException("Class not found!");
@@ -71,6 +67,6 @@ public class LPXCrackerPlugin extends k {
                 "top/corally/cracker/lpx/util/CrackerUtil",
                 "executeFinishVerification",
                 "(Ljava/lang/Object;)V");
-        ClassUtil.defineClassWithReflection(classLoader, "it.ytnoos.lpx.z", bytes);
+        ClassUtil.defineClassInPackage(qd.class, bytes);
     }
 }

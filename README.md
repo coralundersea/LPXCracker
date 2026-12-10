@@ -18,8 +18,7 @@ The ready-to-use plugin will be written to `build/libs/LPX-Cracked.jar`.
 
 1. download the crack from release page
 2. put it in the 'plugins' dir
-3. add a jvm argument (if your java version is higher than 1.8) `--add-opens=java.base/java.lang=ALL-UNNAMED`
-4. Run the server!
+3. Run the server!
 
 # **Does it have any backdoors?**
 As long as LPX doesn't have one, it doesn't.
