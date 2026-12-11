@@ -6,7 +6,7 @@ If you are worried about the possibility of getting infected by backdoor, you ca
 ![show](./screenshots/show.png)
 # **Building**
 
-Building requires JDK 17 or newer. Make sure `libs/LPX.jar`, `libs/asm-9.7.1.jar`, and `libs/PaperSpigot-1.8.8.jar` are present, then run:
+Building requires JDK 17 or newer. Make sure `libs/LPX.jar` and `libs/PaperSpigot-1.8.8.jar` are present, then run:
 
 ```shell
 ./gradlew clean build

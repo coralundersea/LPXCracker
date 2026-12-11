@@ -1,9 +1,10 @@
 plugins {
     id 'java'
+    id 'com.gradleup.shadow' version '9.2.2'
 }
 
 group = 'top.corally.cracker'
-version = '3.8.4'
+version = '3.9.1'
 
 base {
     archivesName = 'LPX-Cracked'
@@ -21,15 +22,15 @@ sourceSets {
     }
 }
 
-configurations {
-    embedded
+repositories {
+    mavenCentral()
 }
 
 dependencies {
     compileOnly files('libs/PaperSpigot-1.8.8.jar')
-    compileOnly files('libs/LPX.jar', 'libs/asm-9.7.1.jar')
+    compileOnly files('libs/LPX.jar')
 
-    embedded files('libs/LPX.jar', 'libs/asm-9.7.1.jar')
+    implementation 'org.ow2.asm:asm:9.7.1'
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -38,14 +39,27 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 tasks.named('jar', Jar) {
+    enabled = false
+}
+
+tasks.named('shadowJar', com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar) {
     archiveFileName = 'LPX-Cracked.jar'
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 
-    from({ configurations.embedded.collect { zipTree(it) } }) {
+    from({ zipTree('libs/LPX.jar') }) {
         exclude 'META-INF/MANIFEST.MF'
         exclude 'META-INF/*.SF', 'META-INF/*.RSA', 'META-INF/*.DSA'
     }
 
+    // The server ships an old org.objectweb.asm, and Bukkit's plugin class
+    // loader is parent-first, so ours would never be loaded. Relocate it.
+    relocate 'org.objectweb.asm', 'top.corally.cracker.lpx.lib.asm'
+    exclude 'module-info.class'
+
     preserveFileTimestamps = false
     reproducibleFileOrder = true
+}
+
+tasks.named('build') {
+    dependsOn tasks.named('shadowJar')
 }
